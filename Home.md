@@ -3,10 +3,20 @@
 
 ### Chess.hpp
 
+
+The chess.hpp is a nice library from disservin
+
+https://disservin.github.io/chess-library/
+
+
+This wiki is complement of the Disservin's documentation
+with more examples.
+
+
 The file chess.hpp is to include in you project and contains
 all the code. 
-You don'et need to make a library
 
+You don'et need to make and compile a library
 
 
 
@@ -21,6 +31,13 @@ generate a Board initalized as regular game
 You can debug a board for example with one of the
 two functions, the first one display chess board from Black
 player, the other from White player.
+
+
+These functions I have added are for test purpose.
+
+The library is usefull to manipulate Chess Board objects.
+
+
 
 ~~~cpp
 void printBoardBlack(  Board &p )
