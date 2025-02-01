@@ -16,7 +16,7 @@ with more examples.
 The file chess.hpp is to include in you project and contains
 all the code. 
 
-You don'et need to make and compile a library
+You don't need to make and compile a library
 
 
 
@@ -105,7 +105,7 @@ std::string getFen(bool moveCounters = true);
 
 BitBoard is use to see the presence of  piece on a square  : 
 
- - O : no piece 
+ - 0 : no piece 
  - 1 : a piece
  
 The value 1 can be 1 black or 1 white piece on the square 
@@ -194,7 +194,7 @@ You can unmake a move by the function unmakeMove(const Move move);
 ### Functions with moves 
 
 
-- isCapture : checkif a move is a capture, enpassant moves are also considered captures.
+- isCapture : check if a move is a capture, enpassant moves are also considered captures.
 
 ~~~cpp
 bool isCapture(const Move move);
@@ -221,4 +221,11 @@ cout<<"ok :"<<b.at(s)<<endl;
 - CastlingRights castlingRights();
 
 ~~~cpp
+cout<<b.getCastleString()<<endl;
 ~~~
+
+Return KQk for example to inform : King white side castle is possible,
+Queen black  side castle is possible and King black side is also possible 
+but not Queen black side
+
+
