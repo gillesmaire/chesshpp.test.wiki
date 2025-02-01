@@ -173,6 +173,8 @@ a pawn.
 
 The Move will be seen with the method printBoardWhite
 
+But wih this method you will not be able to  suppress moves or
+to suppress a move. 
 You can add many moves : 
 
 ~~~
@@ -180,8 +182,7 @@ m=uci::uciToMove(b,"d7d5");b.makeMove(m);list.add(m);
 m=uci::uciToMove(b,"e4d5");b.makeMove(m);list.add(m);
 ~~~
 
-But wih this method you will not be able to  suppress moves or
-to suppress a move. 
+
 
 We will see Movelist who is a list of moves. 
 
@@ -189,6 +190,39 @@ If you add an erroneous move you will have a error message.
 
 
 You can unmake a move by the function unmakeMove(const Move move);
+
+### make<Move::xxx>
+
+You can use a other powerfull syntax  :
+
+~~~cpp
+m=Move::make<Move::NORMAL>(Square::underlying::SQ_B7,
+                           Square::underlying::SQ_A8);
+~~~   
+
+It exactly the same as                         
+~~~cpp
+m=uci::uciToMove(b,"d7d5")
+~~~
+
+You have call makeMove in both cases.
+
+~~~cpp
+b.makeMove(m)
+~~~
+
+
+The make syntax is used when you make a promotion, for example
+to ask a QUEEN : 
+
+~~~cpp
+m=Move::make<Move::PROMOTION>(Square::underlying::SQ_B7,
+                           Square::underlying::SQ_B8,PieceType::QUEEN);
+b.makemove(m)
+~~~
+
+You can replace PROMOTION by ENPASSANT when you need or CASTLING if you 
+make CASTLE
 
 
 ### Functions with moves 
@@ -227,6 +261,26 @@ cout<<b.getCastleString()<<endl;
 Return KQk for example to inform : King white side castle is possible,
 Queen black  side castle is possible and King black side is also possible 
 but not Queen black side
+
+
+
+### Moveto functions 
+
+- moveToSan function 
+
+~~~
+cout<<uci::moveToSan(b,m)<<endl;
+bxa8=Q+
+~~~
+
+- moveToLan function 
+
+~~~
+cout<<uci::moveToLan(b,m)<<endl;
+b7bxa8=Q+
+~~~
+
+
 
 ## File
 
