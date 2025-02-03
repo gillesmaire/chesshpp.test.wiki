@@ -38,48 +38,6 @@ These functions I have added are for test purpose.
 The library is usefull to manipulate Chess Board objects.
 
 
-
-~~~cpp
-void printBoardBlack(  Board &p )
-{
- cout <<"--------"<<endl;
- for ( int i=0; i<64; i++) {
-           cout << std::string(p.at(Square(i)))   ;
-           if ( (i+1)%8 == 0 ) cout << endl;
-        }
- cout <<"--------"<<endl;
-}
-
-void printBoardWhite(  Board &p )
-{
- cout <<"--------"<<endl;
- for ( int line=7; line>=0; line--) 
- {
- for ( int col=0; col<=7; col++) {
-      cout << std::string(p.at(Square(line*8+col)))   ;
-        }
-  cout <<endl;
- }
- cout <<"--------"<<endl;
-}
-
-~~~
-
-The second function will display 
-
-~~~
---------
-rnbqkbnr
-pppppppp
-........
-........
-........
-........
-PPPPPPPP
-RNBQKBNR
---------
-~~~~
-
 You can generate a Board from a FEN by the method
 
 ~~~cpp
