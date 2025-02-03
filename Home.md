@@ -281,6 +281,47 @@ b7bxa8=Q+
 ~~~
 
 
+## Movegen
+
+
+- movegen is a class with just one public template method allowing to find all the possible moves non the board (named board)
+
+~~~cpp
+    template <MoveGenType mt = MoveGenType::ALL>
+    void static legalmoves(Movelist &movelist, const Board &board,
+                           int pieces = PieceGenType::PAWN | PieceGenType::KNIGHT | PieceGenType::BISHOP |
+   PieceGenType::ROOK | PieceGenType::QUEEN | PieceGenType::KING=63);
+~~~
+
+You can ommit the last parameter, concerning the type of piece. In this case you will search all piece.   Generally you get all the move possible for example  for the first move you get the list :
+
+~~~
+a2a3 b2b3 c2c3 d2d3 e2e3 f2f3 g2g3 h2h3 a2a4 b2b4 c2c4 d2d4 e2e4 f2f4 g2g4 h2h4 b1a3 b1c3 g1f3 g1h3
+~~~
+
+If you click on the e2 your search for moves starting by e2 to find e3  and e4
+You can combine the third argument to get QUEEN and KING moves. But this case is not very usefull.
+
+Because movelist is a reference, you will find all your moves in it.
+
+You remark the argument  mt who is a generic type argument. It can reveive three type of list :
+ - ALL = default
+ - CAPTURE = moves
+ - QUIET = no capture
+
+The generic type is :
+~~~cpp
+    enum class MoveGenType : std::uint8_t { ALL, CAPTURE, QUIET };
+~~~
+
+~~~cpp
+movegen::legalmoves<movegen::MoveGenType::CAPTURE> (moves,b);
+    for ( auto move: moves)
+        cout<<move<<endl;
+~~~
+
+Will give the list of pieces captured you can keep only the pieces on one case.
+
 
 ## File
 
@@ -293,6 +334,7 @@ The operators == != >= <= > < int() are defined.
 
 The string() function give **a** for FILE_A,  **b** for FILE_B etc 
 
+The cout operator diplay filea to filez on console
 
 ## Rank
 
@@ -304,6 +346,8 @@ They are a representation for the second digit of case like a1 or f7
 The operators == != >= <= > < int() are defined.
 
 The string() function give **1** for RANK_1,  **2** for RANK_2 etc
+
+The cout operator display rank1 to rank8 on the console
 
 ## Square
 
@@ -322,3 +366,5 @@ enum class underlying {
         NO_SQ
     };
 ~~~
+
+The cout operator  display squarea1 to squareh8 on the console 
