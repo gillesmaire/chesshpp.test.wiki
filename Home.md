@@ -169,6 +169,7 @@ You have call makeMove in both cases.
 b.makeMove(m)
 ~~~
 
+### make Move
 
 The make syntax is used when you make a promotion, for example
 to ask a QUEEN : 
@@ -180,12 +181,14 @@ b.makemove(m)
 ~~~
 
 You can replace PROMOTION by ENPASSANT when you need or CASTLING if you 
-make CASTLE
+make CASTLE. See adter.
 
 ~~~cpp
 Square s(Rank::RANK_1,File::FILE_A);
 cout<<"ok :"<<b.at(s)<<endl;
 ~~~
+
+
 
 ### Function at
 
@@ -195,7 +198,7 @@ Square : at template <typename T = Piece>
     [[nodiscard]] T at(Square sq) const
 ~~~~
 
-The function at is a template method. 
+The function **at** is a template method.
 
 By default without any type specifation it will return the Piece
 
@@ -212,10 +215,16 @@ By default without any type specifation it will return the Piece
 ### CASTLING
 
 
-The function M ove::make<Move::CASTLING>(Square::underlying::SQ_E1,Square::underlying::SQ_H1);
+The function Move::make<Move::CASTLING>(Square::underlying::SQ_E1,Square::underlying::SQ_H1);
 
 You must gibe the From square of KING anf the From square on ROOK. You don't have to add the thirf default argument
 reserverd for the PROMOTION.
+
+
+### EN PASSANT
+
+The function move=Move::make<Move::ENPASSANT>(Square::underlying::SQ_E5,Square::underlying::SQ_F6);
+will remove the black pawn on the square F5
 
 
 
