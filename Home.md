@@ -182,6 +182,42 @@ b.makemove(m)
 You can replace PROMOTION by ENPASSANT when you need or CASTLING if you 
 make CASTLE
 
+~~~cpp
+Square s(Rank::RANK_1,File::FILE_A);
+cout<<"ok :"<<b.at(s)<<endl;
+~~~
+
+### Function at
+
+
+~~~cpp
+Square : at template <typename T = Piece>
+    [[nodiscard]] T at(Square sq) const
+~~~~
+
+The function at is a template method. 
+
+By default without any type specifation it will return the Piece
+
+- By default at(sq) return a Piece 
+  WHITEPAWN,WHITEKNIGHT,WHITEBISHOP,WHITEROOK,WHITEQUEEN,
+        WHITEKING,BLACKPAWN, BLACKKNIGHT,BLACKBISHOP,BLACKROOK,
+        BLACKQUEEN,BLACKKING,
+        NONE
+- with type PieceType at<PieceType>(sq) return a PieceType
+   PAWN KNIGHT BISHOP ROOK QUEEN  KING NONE
+   
+
+
+### CASTLING
+
+
+The function M ove::make<Move::CASTLING>(Square::underlying::SQ_E1,Square::underlying::SQ_H1);
+
+You must gibe the From square of KING anf the From square on ROOK. You don't have to add the thirf default argument
+reserverd for the PROMOTION.
+
+
 
 ### Functions with moves 
 
@@ -191,6 +227,7 @@ make CASTLE
 ~~~cpp
 bool isCapture(const Move move);
 ~~~
+
 
 
 ### Miscellaneous 
@@ -203,12 +240,6 @@ bool isCapture(const Move move);
 cout<<b.isInsufficientMaterial()<<endl;
 ~~~
 
-- Square : at 
-
-~~~cpp
-Square s(Rank::RANK_1,File::FILE_A);
-cout<<"ok :"<<b.at(s)<<endl;
-~~~
 
 - **CastlingRights castlingRights()**
 
@@ -286,7 +317,7 @@ Will give the list of pieces captured you can keep only the pieces on one case.
 
 The File is { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H, NO_FILE }
 
-They are a representation for the first digit of case like a1 or f7
+They are a representation for the first digit of case like a1 to a8
 
 The operators == != >= <= > < int() are defined.
 
@@ -294,9 +325,15 @@ The string() function give **a** for FILE_A,  **b** for FILE_B etc
 
 The cout operator diplay filea to filez on console
 
+File(int file) cast the file to FILE_A for 0 FILE_B for 1
+File(0) is FILE_A
+File(FILE_A) is FILE_A
+File("A") is FILE_A
+
+
 ## Rank
 
-The File is { RANK_1, RANK_2, RANK_3, RANK_4, RANK_5, RANK_6, RANK_7, RANK_8, NO_RANK }
+The Rank is { RANK_1, RANK_2, RANK_3, RANK_4, RANK_5, RANK_6, RANK_7, RANK_8, NO_RANK }
 
 
 They are a representation for the second digit of case like a1 or f7
@@ -306,6 +343,11 @@ The operators == != >= <= > < int() are defined.
 The string() function give **1** for RANK_1,  **2** for RANK_2 etc
 
 The cout operator display rank1 to rank8 on the console
+Rank(int RANK) cast the file to RANK_1 for 0 RANK_2 for 1
+RANK(0) is RANK_A 1 is RANK_2
+File(FILE_A) is FILE_A
+File("A") is FILE_A
+
 
 ## Square
 
@@ -326,3 +368,32 @@ enum class underlying {
 ~~~
 
 The cout operator  display squarea1 to squareh8 on the console 
+
+
+## Color
+
+Color can be WHITE (0) BLACK(1) and NONE (-1)
+
+Several  constructor :
+
+**Color() :** With the constructor Color() the object contains the color NONE
+**Color(underlying c) :** initialize a Color object with color c
+**Color(int c) :**  can be initialized with 0, 1 or -1
+**Color( std::string_view str) :** where str can be "w" or "b" with other string_view the color is 0
+
+
+The operator ~  betwen contexpr Color returns 1 if color is black
+
+The operator string() return ths std::string "w" "b" or "NONE"
+The operator == and != test if two colors are equal
+The operator int() return the color in integer value
+
+
+## string_view operator split
+
+std::vector<std::string_view> splitString(std::string_view string, const char &delimiter)
+
+split a string_view around a caracter into a vector of string_view
+
+
+
