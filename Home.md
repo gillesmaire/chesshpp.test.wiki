@@ -163,7 +163,7 @@ It exactly the same as
 m=uci::uciToMove(b,"d7d5")
 ~~~
 
-You have call makeMove in both cases.
+You have to call makeMove in both cases.
 
 ~~~cpp
 b.makeMove(m)
@@ -181,7 +181,7 @@ b.makemove(m)
 ~~~
 
 You can replace PROMOTION by ENPASSANT when you need or CASTLING if you 
-make CASTLE. See adter.
+make CASTLE. See after. 
 
 ~~~cpp
 Square s(Rank::RANK_1,File::FILE_A);
@@ -200,7 +200,7 @@ Square : at template <typename T = Piece>
 
 The function **at** is a template method.
 
-By default without any type specifation it will return the Piece
+By default without any  specification type it will return the Piece
 
 - By default at(sq) return a Piece 
   WHITEPAWN,WHITEKNIGHT,WHITEBISHOP,WHITEROOK,WHITEQUEEN,
